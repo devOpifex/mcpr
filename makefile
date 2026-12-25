@@ -9,5 +9,6 @@ check: document
 install: check
 	R -s -e "devtools::install()"
 
+.PHONY: site
 site: document
-	R -s -e "pkgdown::build_site()"
+	publico -clean -in site -out docs
